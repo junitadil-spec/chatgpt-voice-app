@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Базовые стили */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  min-height: 100vh;
+}
+
+/* Кастомные компоненты */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white 
+           font-semibold py-3 px-6 rounded-xl hover:opacity-90 
+           transition-all duration-300 disabled:opacity-50 
+           disabled:cursor-not-allowed shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-700 text-white font-medium py-2 px-4 
+           rounded-lg hover:bg-gray-600 transition border 
+           border-gray-600;
+  }
+  
+  .input-field {
+    @apply w-full p-4 bg-gray-900 border border-gray-700 
+           rounded-xl focus:border-blue-500 focus:outline-none 
+           focus:ring-2 focus:ring-blue-500/30 text-white 
+           placeholder-gray-500 resize-none;
+  }
+  
+  .card {
+    @apply bg-gray-800/50 backdrop-blur-sm border border-gray-700 
+           rounded-2xl p-6 shadow-2xl;
+  }
+  
+  .message-user {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white 
+           rounded-2xl p-4 max-w-[80%] ml-auto;
+  }
+  
+  .message-bot {
+    @apply bg-gray-700/70 text-white rounded-2xl p-4 max-w-[80%];
+  }
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Утилиты для текста */
+.text-gradient {
+  background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
